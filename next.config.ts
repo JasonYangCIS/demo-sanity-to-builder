@@ -1,8 +1,24 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/blog/:slug.md", destination: "/api/blog-markdown/en/:slug" },
+        { source: "/:locale(es|fr)/blog/:slug.md", destination: "/api/blog-markdown/:locale/:slug" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.builder.io" },
+      { protocol: "https", hostname: "cdn.sanity.io" },
+      { protocol: "https", hostname: "cdn.shopify.com" },
+    ],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
