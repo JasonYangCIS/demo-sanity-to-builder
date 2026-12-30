@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# demo-sanity-to-builder
 
-## Getting Started
+A [Next.js](https://nextjs.org) App Router site whose pages are built in [Builder](https://builder.io).
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   npm install
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Create `.env.local` with your Builder space's **public** API key (in Builder, under Space Settings):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   NEXT_PUBLIC_BUILDER_API_KEY=<public api key>
+   ```
 
-## Learn More
+3. Start the dev server and open [http://localhost:3000](http://localhost:3000):
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How pages work
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Builder controls every path, including `/`. The route in `app/[[...page]]/page.tsx` looks up the entry in Builder's `page` model that matches the URL and renders it. A URL with no published entry shows the not-found page, so `/` needs its own entry in Builder.
 
-## Deploy on Vercel
+| File | Purpose |
+| --- | --- |
+| `app/[[...page]]/page.tsx` | Fetches the Builder page for the requested URL |
+| `components/builder.tsx` | Client component that renders Builder content |
+| `builder-registry.ts` | Custom components available in the visual editor (none yet) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Because `cacheComponents` is enabled, a missing page can return status 200 with a `noindex` not-found page instead of a 404.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Editing
+
+The `page` model's preview URL is `http://localhost:3000`, so run the dev server while using the visual editor. The preview URL is shared by everyone in the Builder space. If Chrome asks whether Builder can access your local network, click **Allow**.
+
+## Deploying
+
+Set `NEXT_PUBLIC_BUILDER_API_KEY` on your host, then change the `page` model's preview URL to the deployed site.
