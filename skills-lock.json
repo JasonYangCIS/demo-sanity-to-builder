@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "cms-to-builder-migration": {
+      "commit": "9db5398dba5bfc59334e6124757bf10f3a8fc9ea",
+      "computedHash": "9343f9bd7a6167280524601d2bb21cca4590f34a27600aa6378217dfdd950c3e",
+      "skillPath": "cms-to-builder-migration/SKILL.md",
+      "source": "JasonYangCIS/cms-to-builder-migration-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
